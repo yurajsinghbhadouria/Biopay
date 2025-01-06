@@ -59,17 +59,6 @@ If you are a contributor or have been granted access, please follow the steps be
 
 ---
 
-## Contributing
-
-Contributions are welcomed for authorized contributors only. If you are granted access, please follow these guidelines:
-
-1. Fork the repository.
-2. Create a new branch for your feature or bugfix.
-3. Make your changes.
-4. Test your changes.
-5. Submit a pull request with a detailed description of your changes.
-
----
 
 ## License
 
