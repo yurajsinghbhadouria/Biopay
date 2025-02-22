@@ -1,32 +1,38 @@
-require('dotenv').config();
-const express = require('express');
-const router = express.Router();
-const user = require('./models/user');
-const measurement = require('./models/measurement');
-const authMiddleware = require('./middleware/auth');
-const errorHandlingMiddleware = require('./middleware/errorHandler');
-const { ValidationError } = require('joi');
-const rateLimit = require('express-rate-limit');
+import express from 'express';
+import dotenv from 'dotenv';
+import helmet from 'helmet';
+import cors from 'cors';
+import rateLimit from 'express-rate-limit';
+import mongoose from 'mongoose';
+import dataRoutes from './routes/dataRoutes.js';
 
-const server = express();
+dotenv.config();
 
-mongoose.connect(process.env.MONGODB_URI, {
+const app = express();
+const PORT = process.env.PORT || 5000;
+const MONGO_URI = process.env.MONGO_URI;
+
+mongoose.connect(MONGO_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
-  useCreateIndex: true
 })
 .then(() => console.log('Connected to MongoDB'))
 .catch(err => console.error('MongoDB connection error:', err));
 
+app.use(helmet());
+app.use(cors({ origin: 'http://localhost:3000' }));
+app.use(express.json());
+
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, 
-  max: 5
+  windowMs: 15 * 60 * 1000,
+  max: 2,
+  message: 'Too many requests, please try again later.',
 });
+app.use(limiter);
 
-server.use(limiter);
-server.use(authMiddleware.checkAuth);
 
-require('./routes/index')(router);
-server.use(errorHandlingMiddleware.handleErrors);
+app.use('/api/data', dataRoutes);
 
-module.exports = server;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
