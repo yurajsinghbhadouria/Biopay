@@ -5,7 +5,7 @@ import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import mongoose from 'mongoose';
 import dataRoutes from './routes/dataRoutes.js';
-
+import emailRoutes from './routes/emailRoutes.js';
 dotenv.config();
 
 const app = express();
@@ -25,14 +25,14 @@ app.use(express.json());
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 2,
+  max: 20,
   message: 'Too many requests, please try again later.',
 });
 app.use(limiter);
 
 
 app.use('/api/data', dataRoutes);
-
+app.use('/api/notify',emailRoutes)
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
