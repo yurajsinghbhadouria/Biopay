@@ -1,7 +1,8 @@
+import RegisterContent from "../../components/Register/RegisterContent";
 const Register = ()=>{
     return (
         <>
-        <h1>Register</h1>
+        <RegisterContent />
         </>
     )
 }
