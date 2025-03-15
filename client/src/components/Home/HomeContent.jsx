@@ -64,7 +64,7 @@ const HomeContent = () => {
               onChange={(e) => setEmail(e.target.value)}
               required
             />
-            <button type="submit">Submit</button>
+            <button type="submit" className="email-form-button">Submit</button>
           </form>
         )}
 
