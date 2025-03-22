@@ -5,9 +5,11 @@ import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import mongoose from 'mongoose';
 import morgan from 'morgan';
-import { body, validationResult } from 'express-validator';
+
 import dataRoutes from './routes/dataRoutes.js';
 import emailRoutes from './routes/emailRoutes.js';
+import authRoutes from './routes/authRoutes.js';   
+import verifyToken from './middleware/auth.js';     
 
 dotenv.config();
 
@@ -18,14 +20,12 @@ const MONGO_URI = process.env.MONGO_URI;
 mongoose.connect(MONGO_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
-  useCreateIndex: true,
-  useFindAndModify: false,
   auth: { authSource: 'admin' },
   user: process.env.DB_USER,
   pass: process.env.DB_PASS,
 })
-.then(() => console.log('Connected to MongoDB'))
-.catch(err => console.error('MongoDB connection error:', err));
+  .then(() => console.log('Connected to MongoDB'))
+  .catch(err => console.error('MongoDB connection error:', err));
 
 app.use(helmet({
   contentSecurityPolicy: {
@@ -56,7 +56,9 @@ const emailLimiter = rateLimit({
   message: 'Too many email requests, please try again later.',
 });
 
-app.use('/api/data', dataRoutes);
+//JWT authentication routes
+app.use('/api/auth', authRoutes);  
+app.use('/api/data', verifyToken, dataRoutes);  // Protect data routes
 app.use('/api/notify', emailLimiter, emailRoutes);
 
 app.use((err, req, res, next) => {
