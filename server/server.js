@@ -5,8 +5,14 @@ import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import mongoose from 'mongoose';
 import morgan from 'morgan';
+<<<<<<< HEAD
+
+=======
+>>>>>>> origin/master
 import dataRoutes from './routes/dataRoutes.js';
 import emailRoutes from './routes/emailRoutes.js';
+import authRoutes from './routes/authRoutes.js';   
+import verifyToken from './middleware/auth.js';     
 
 dotenv.config();
 
@@ -16,10 +22,22 @@ const MONGO_URI = process.env.MONGO_URI;
 const DB_USER = process.env.DB_USER;
 const DB_PASS = process.env.DB_PASS;
 
+<<<<<<< HEAD
+mongoose.connect(MONGO_URI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+  auth: { authSource: 'admin' },
+  user: process.env.DB_USER,
+  pass: process.env.DB_PASS,
+})
+  .then(() => console.log('Connected to MongoDB'))
+  .catch(err => console.error('MongoDB connection error:', err));
+=======
 if (!MONGO_URI) {
   console.error('Missing MONGO_URI in environment variables.');
   process.exit(1);
 }
+>>>>>>> origin/master
 
 const connectDB = async () => {
   try {
@@ -59,7 +77,13 @@ const emailLimiter = rateLimit({
   message: 'Too many email requests, please try again later.',
 });
 
+<<<<<<< HEAD
+//JWT authentication routes
+app.use('/api/auth', authRoutes);  
+app.use('/api/data', verifyToken, dataRoutes);  // Protect data routes
+=======
 app.use('/api/data', apiLimiter, dataRoutes);
+>>>>>>> origin/master
 app.use('/api/notify', emailLimiter, emailRoutes);
 
 
