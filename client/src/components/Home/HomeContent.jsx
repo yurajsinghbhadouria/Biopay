@@ -56,7 +56,7 @@ const HomeContent = () => {
         </button>
 
         {showForm && (
-          <form className="email-form" onSubmit={handleSubmit}>
+          <form className="email-form1" onSubmit={handleSubmit}>
             <input
               type="email"
               placeholder="Enter your email"
@@ -64,7 +64,7 @@ const HomeContent = () => {
               onChange={(e) => setEmail(e.target.value)}
               required
             />
-            <button type="submit" className="email-form-button">Submit</button>
+            <button type="submit" className="email-form-button1">Submit</button>
           </form>
         )}
 

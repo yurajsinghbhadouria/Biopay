@@ -6,6 +6,7 @@ const Navbar = () => {
       <div className="navbar-logo">Biopay</div>
       <ul className="navbar-links">
         <li><a href="/">Home</a></li>
+        <li><a href="/Dashboard">Dashboard</a></li>
         <li><a href="/register">Register</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/contact">Contact</a></li>
