@@ -1,5 +1,6 @@
 import {BrowserRouter,Routes,Route} from "react-router-dom"
 import Home from "./pages/Home/Home"
+import Dashboard from "./pages/Dashboard/Dashboard" /*change*/
 import Navbar from './components/Navbar/Navbar'
 import Footer from './components/Footer/Footer'
 import About from "./pages/About/About"
@@ -21,6 +22,7 @@ function App() {
           <Route exact path = "/contact" element = {<Contact/>}/>
           <Route exact path = "/privacy" element = {<Privacy/>}/>
           <Route exact path="/register" element={<Register />} />
+          <Route exact path = "/dashboard" element = {<Dashboard/>}/>
         </Routes>
       </BrowserRouter>
       <Footer/>

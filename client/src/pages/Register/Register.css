@@ -84,13 +84,13 @@ input:focus {
 
 
 .formclass{
-    margin-left:400px;
-    margin-right:400px;
-    
+    /* margin-left:400px;
+    margin-right:400px; */
 }
 
 .formbox{
     margin-top:20px;
+    /* margin-left:00px; */
 }
 
 .Lastbutton{
@@ -98,7 +98,7 @@ input:focus {
     width:80px;
     height:40px;
     cursor:pointer;
-    margin-left:330px;
+    margin-left:165px;
     margin-bottom:20px;
     border-radius:5px;
 }
@@ -113,6 +113,7 @@ input:focus {
     height:25px;
     margin-left:1316px;
     border-radius:5px;
+    cursor:pointer;
 }
 
 .loginbutton{
@@ -120,4 +121,5 @@ input:focus {
     width:60px;
     height:25px;
     border-radius:5px;
+    cursor:pointer;
 }
