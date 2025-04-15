@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import toast, { Toaster } from "react-hot-toast"; 
+import toast, { Toaster } from "react-hot-toast";
 import "./Register.css";
 
 const Register = () => {
@@ -50,22 +50,17 @@ const Register = () => {
     e.preventDefault();
     if (!validateForm()) return;
 
-    const payload = {
-      ...formData,
-      biometric: formData.biometric.trim(),
-    };
+    const payload = { ...formData, biometric: formData.biometric.trim() };
 
     try {
       if (isSignIn) {
-
         const response = await axios.post("http://localhost:5000/api/data", payload, {
           headers: { "Content-Type": "application/json" },
         });
         toast.success("Registration Successful! 🎉");
         console.log("API Response:", response.data);
       } else {
-     
-        const encodedBiometric = encodeURIComponent(payload.biometric); 
+        const encodedBiometric = encodeURIComponent(payload.biometric);
         const response = await axios.get(`http://localhost:5000/api/data/${encodedBiometric}`);
         toast.success("Login Successful! 🎉");
         console.log("API Response:", response.data);
@@ -73,88 +68,68 @@ const Register = () => {
 
       setFormData({ name: "", mobile: "", email: "", biometric: "" });
     } catch (error) {
-      
-      console.error("API Error:", error.response?.data || error.message);
       const errorMessage =
-        error.response?.data?.errors?.[0]?.msg || 
-        error.response?.data?.message || 
-        "Something went wrong!"; 
+        error.response?.data?.errors?.[0]?.msg ||
+        error.response?.data?.message ||
+        "Something went wrong!";
       toast.error(`Error: ${errorMessage}`);
+      console.error("API Error:", error.response?.data || error.message);
     }
   };
 
   return (
-    <div className="flex flex-col justify-center items-center min-h-screen bg-gray-100">
-      <Toaster position="top-center" reverseOrder={false} /> 
+    <div className="register-page">
+      <Toaster position="top-center" reverseOrder={false} />
 
-      <div className="bg-white p-8 rounded-2xl shadow-lg w-96">
+      <div className="register-container">
         <div className="flex justify-around mb-6">
-          <button
-            className="signbutton"
-            onClick={() => setIsSignIn(true)}
-          >
+          <button className="signbutton" onClick={() => setIsSignIn(true)}>
             Sign In
           </button>
-          <button
-            className="loginbutton"
-            onClick={() => setIsSignIn(false)}
-          >
+          <button className="loginbutton" onClick={() => setIsSignIn(false)}>
             Login
           </button>
         </div>
-        <h1 className="text-2xl font-bold text-center mb-6 form">
-          {isSignIn ? "Sign In" : "Login"}
-        </h1>
-        <form onSubmit={handleSubmit} className="space-y-4 formclass">
+
+        <h2>{isSignIn ? "Sign In" : "Login"}</h2>
+
+        <form onSubmit={handleSubmit}>
           {isSignIn && (
             <>
-              <div className="formbox">
-                <label className="block text-gray-700">Name:</label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="w-full p-2 border rounded-lg"
-                  required
-                />
-              </div>
-              <div className="formbox">
-                <label className="block text-gray-700">Mobile No:</label>
-                <input
-                  type="text"
-                  name="mobile"
-                  value={formData.mobile}
-                  onChange={handleChange}
-                  className="w-full p-2 border rounded-lg"
-                  required
-                />
-              </div>
-              <div className="formbox">
-                <label className="block text-gray-700">Email:</label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full p-2 border rounded-lg"
-                  required
-                />
-              </div>
+              <input
+                type="text"
+                name="name"
+                placeholder="Name"
+                value={formData.name}
+                onChange={handleChange}
+              />
+              <input
+                type="text"
+                name="mobile"
+                placeholder="Mobile No"
+                value={formData.mobile}
+                onChange={handleChange}
+              />
+              <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                value={formData.email}
+                onChange={handleChange}
+              />
             </>
           )}
-          <div className="formbox">
-            <label className="block text-gray-700">Biometric Input:</label>
-            <input
-              type="text"
-              name="biometric"
-              value={formData.biometric}
-              onChange={handleChange}
-              className="w-full p-2 border rounded-lg"
-              required
-            />
-          </div>
-          <button type="submit" className="Lastbutton">
+
+          <input
+            type="text"
+            name="biometric"
+            placeholder="Biometric Input"
+            value={formData.biometric}
+            onChange={handleChange}
+            required
+          />
+
+          <button type="submit">
             {isSignIn ? "Sign In" : "Login"}
           </button>
         </form>

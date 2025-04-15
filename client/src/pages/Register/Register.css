@@ -1,125 +1,111 @@
-.container {
+/* Page Background */
+.register-page {
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-color: #f3f4f6;
-}
-
-.card {
-    background: white;
+    background: linear-gradient(to right, #f0f4f8, #e6f7ec);
     padding: 2rem;
-    border-radius: 15px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-    width: 350px;
-}
-
-.switch-buttons {
-    display: flex;
-    justify-content: space-around;
-    margin-bottom: 1rem;
-}
-
-.switch-buttons button {
-    padding: 10px 20px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    transition: background 0.3s;
-}
-
-.switch-buttons .active {
-    background-color: #2563eb;
-    color: white;
-}
-
-.switch-buttons .inactive {
-    background-color: #e5e7eb;
-}
-
-h1 {
+    font-family: 'Poppins', sans-serif;
+    color: #1a1a1a;
+  }
+  
+  /* Card Container */
+  .register-container {
+    background: linear-gradient(135deg, #eff1f0, #eef3f1);
+    padding: 3rem 2.2rem;
+    border-radius: 10px;
+    border: 1px solid #c8e7d7;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+    max-width: 480px;
+    width: 100%;
     text-align: center;
-    font-size: 1.8rem;
-    margin-bottom: 1rem;
-}
-
-.form-group {
-    margin-bottom: 1rem;
-}
-
-label {
-    display: block;
-    font-size: 0.9rem;
-    color: #4b5563;
-    margin-bottom: 5px;
-}
-
-input {
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .register-container:hover {
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+  }
+  
+  /* Heading Style with Logo */
+  .register-container h2 {
+    font-size: 2.2rem;
+    color: #1a3c34;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .register-container h2::before {  
+    font-size: 1.9rem;
+    color: #1d9064;
+  }
+  
+  /* Input Fields */
+  .register-container input {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #d1d5db;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.2rem;
+    border: 2px solid #9ace55;
     border-radius: 8px;
+    font-size: 1rem;
+    background-color: #fff;
+    color: #1a1a1a;
     outline: none;
-}
-
-input:focus {
-    border-color: #2563eb;
-}
-
-.submit-btn {
-    width: 100%;
-    background-color: #2563eb;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .register-container input:focus {
+    border-color: #81bc61;
+    box-shadow: 0 0 0 4px rgba(92, 108, 255, 0.2);
+    background-color: #fdfdfd;
+  }
+  
+  /* Submit Button */
+  .register-container button[type="submit"] {
+    background: linear-gradient(135deg, #1d9064, #3debb4);
     color: white;
-    padding: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.9rem 1.5rem;
     border: none;
     border-radius: 8px;
     cursor: pointer;
-    transition: background 0.3s;
-}
-
-.submit-btn:hover {
-    background-color: #1e40af;
-}
-
-
-.formclass{
-    /* margin-left:400px;
-    margin-right:400px; */
-}
-
-.formbox{
-    margin-top:20px;
-    /* margin-left:00px; */
-}
-
-.Lastbutton{
-    margin-top:20px;
-    width:80px;
-    height:40px;
-    cursor:pointer;
-    margin-left:165px;
-    margin-bottom:20px;
-    border-radius:5px;
-}
-
-.form{
-    margin-top:20px;
-}
-
-.signbutton{
-    margin:10px;
-    width:60px;
-    height:25px;
-    margin-left:1316px;
-    border-radius:5px;
-    cursor:pointer;
-}
-
-.loginbutton{
-    margin:10px;
-    width:60px;
-    height:25px;
-    border-radius:5px;
-    cursor:pointer;
-}
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 14px rgba(32, 120, 91, 0.4);
+    margin-top: 0.5rem;
+  }
+  
+  .register-container button[type="submit"]:hover {
+    background: linear-gradient(135deg, #032c09, #05311b);
+    transform: translateY(-2px);
+  }
+  
+  /* Horizontal Login/Sign Up Buttons */
+  .button-row {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.6rem;
+  }
+  
+  .signbutton,
+  .loginbutton {
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    background-color: #e8fff2;
+    border: 1.5px solid #b2e0cd;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    color: #1a3c34;
+  }
+  
+  .signbutton:hover,
+  .loginbutton:hover {
+    background-color: #d0f3e3;
+    transform: scale(1.05);
+  }

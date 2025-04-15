@@ -1,106 +1,176 @@
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(to right,#e5e9e8, #619283, );
+  color: #1a1a1a;
+}
+
 /* HomeContent Styles */
 .home-content {
-    padding: 5% 5%;
-    text-align: center;
-    background-color: #f4f4f4;
-  }
-  
-  .hero-section {
-    margin-bottom: 4rem;
-  }
-  
+  padding: 5% 8%;
+  text-align: center;
+  background: transparent;
+}
+
+
+/* Hero Section */
+.hero-section {
+  margin-bottom: 4rem;
+  background: linear-gradient(135deg, #eef1f0, #afddcf);
+  padding: 4rem 2rem;
+  border-radius: 20px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.hero-section:hover {
+  transform: scale(1.01);
+}
+
+.hero-section h1 {
+  font-size: 3.2rem;
+  margin-bottom: 1rem;
+  color: #3a3d5c;
+}
+
+.hero-section p {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  color: #4a4a4a;
+}
+
+/* CTA Button */
+.cta-button {
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  background: linear-gradient(135deg, #1d9064, #3debb4);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(32, 120, 91, 0.4);
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background: linear-gradient(135deg, #032c09, #05311b);
+  transform: translateY(-2px);
+}
+
+/* Email Form */
+.email-form1 {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.email-form1 input[type="email"] {
+  padding: 0.9rem 1.2rem;
+  width: 100%;
+  max-width: 420px;
+  border: 2px solid #9ace55;
+  border-radius: 10px;
+  outline: none;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  background-color: #fff;
+}
+
+.email-form1 input:focus {
+  border-color: #81bc61;
+  box-shadow: 0 0 0 4px rgba(92, 108, 255, 0.2);
+}
+
+.email-form-button1 {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #1d9064, #3debb4);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-weight: 600;
+}
+
+.email-form-button1:hover {
+  background-color: #3d4aff;
+}
+
+.message {
+  margin-top: 15px;
+  color: #3da35d;
+  font-weight: 500;
+}
+
+.email-counter {
+  margin-top: 20px;
+  font-size: 1rem;
+  color: #444;
+}
+
+/* Features Section */
+.features-section {
+  margin-top: 5rem;
+}
+
+.features-section h2 {
+  font-size: 2.8rem;
+  margin-bottom: 2.5rem;
+  color: #2b2f4c;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.feature {
+  background-color: #ffffff;
+  padding: 2.2rem;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.feature:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.1);
+}
+
+.feature i {
+  font-size: 2.5rem;
+  color: #51e76a;
+  margin-bottom: 1rem;
+}
+
+.feature h3 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  color: #2b2f4c;
+}
+
+.feature p {
+  font-size: 1rem;
+  color: #666;
+}
+
+/* Responsive Fixes */
+@media (max-width: 768px) {
   .hero-section h1 {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    color: #1a1a1a;
+    font-size: 2.4rem;
   }
-  
-  .hero-section p {
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
-    color: #555;
-  }
-  
-  .cta-button {
-    padding: 1rem 2.5rem;
-    font-size: 1rem;
-    background-color: #00ff88;
-    color: #1a1a1a;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: background-color 0.3s ease;
-  }
-  
-  .cta-button:hover {
-    background-color: #00cc6a;
-  }
-  
-  .features-section {
-    margin-top: 4rem;
-  }
-  
+
   .features-section h2 {
-    font-size: 2rem;
-    margin-bottom: 2rem;
-    color: #1a1a1a;
+    font-size: 2.2rem;
   }
-  
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-  }
-  
-  .feature {
-    background-color: #fff;
-    padding: 2rem;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    transition: transform 0.3s ease;
-  }
-  
-  .feature:hover {
-    transform: translateY(-10px);
-  }
-  
-  .feature i {
-    font-size: 2rem;
-    color: #00ff88;
-    margin-bottom: 1rem;
-  }
-  
-  .feature h3 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    color: #1a1a1a;
-  }
-  
-  .feature p {
-    font-size: 1rem;
-    color: #555;
-  }
-
-  /* Change By Deepanshu*/
-  .email-counter{
-    margin-top:10px;
-  }
-
-  .email-form1{
-    margin-top:20px;
-    margin-left:475px;
-    margin-right:250px;
-  }
-
-  .email-form-button1{
-    margin-top:10px;
-    margin-bottom:20px;
-    width:80px;
-    height:38px;
-    padding:10px;
-    margin-left:168px;
-    /* border-radius:5px; */
-    cursor:pointer;
-  }
+}

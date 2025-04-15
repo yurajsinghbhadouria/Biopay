@@ -1,8 +1,14 @@
+import './Terms.css';
+
 const Terms = () => {
   return (
-    <div className="page">
+    <div className="terms-container">
       <h1>Terms of Service</h1>
-      <p>Review the terms and conditions for using Biopay.</p>
+      <p>
+        By using BioPay, you agree to our terms of service which govern all aspects of using biometric payment features.
+        You must ensure that your biometric data is used responsibly and only by you. BioPay holds the right to update 
+        these terms and suspend service in case of misuse or security violations.
+      </p>
     </div>
   );
 };

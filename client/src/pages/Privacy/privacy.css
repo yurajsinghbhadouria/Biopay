@@ -1,0 +1,23 @@
+.privacy-container {
+    background-color: #0a3d2e; /* dark green background */
+    color: #ffffff; /* white text */
+    padding: 60px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .privacy-container h1 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    font-weight: bold;
+  }
+  
+  .privacy-container p {
+    font-size: 20px;
+    line-height: 1.8;
+    max-width: 800px;
+  }

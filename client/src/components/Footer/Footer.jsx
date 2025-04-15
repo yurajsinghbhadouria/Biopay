@@ -16,7 +16,7 @@ const Footer = () => {
           <a href="#facebook"><i className="fab fa-facebook"></i></a>
         </div>
       </div>
-      <p className="footer-copyright">&copy; 2023 Biopay. All rights reserved.</p>
+      <p className="footer-copyright">&copy; 2025 Biopay. All rights reserved.</p>
     </footer>
   );
 };

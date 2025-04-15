@@ -1,73 +1,111 @@
-.contact-container {
-    max-width: 600px;
-    margin: 50px auto;
-    padding: 20px;
-    background-color: #a6f5ae;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    text-align: center;
-  }
-  
-  .contact-container h1 {
-    color: #2c3e50;
-    font-size: 28px;
-    margin-bottom: 10px;
-  }
-  
-  .contact-container p {
-    color: #34495e;
-    font-size: 18px;
-    margin-bottom: 20px;
-  }
-  
-  form {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-  
-  form label {
-    font-weight: bold;
-  }
-  
-  form input,
-  form textarea {
-    padding: 10px;
-    border: 1px solid #bdc3c7;
-    border-radius: 5px;
-    font-size: 16px;
-  }
-  
-  form textarea {
-    resize: none;
-    height: 100px;
-  }
-  
-  form button {
-    background-color: #3498db;
-    color: white;
-    border: none;
-    padding: 10px;
-    cursor: pointer;
-    font-size: 16px;
-    border-radius: 5px;
-    transition: background-color 0.3s;
-    margin-top:15px;
-  }
-  
-  form button:hover {
-    background-color: #2980b9;
-  }
-  
-  .sendl1{
-    margin-right:1000px;
-    font-weight: bold;
-  }
+body {
+  background-color: #e8fff2;
+  font-family: 'Poppins', sans-serif;
+  color: #1a1a1a;
+  margin: 0;
+  padding: 0;
+}
 
-  .sendl2{
-    margin-right:1000px;
-    font-weight: bold;
-    margin-top:20px;
-  }
+/* CONTACT CONTAINER */
+.contact-container {
+  max-width: 700px;
+  margin: 80px auto;
+  padding: 3rem 3rem;
+  background: linear-gradient(135deg, #eff1f0, #eef3f1);
+  border-radius: 10px; /* Subtle rectangle */
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.3s ease;
+  border: 1px solid #c8e7d7;
+}
+
+.contact-container:hover {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+}
+
+.contact-container h1 {
+  color: #1a3c34;
+  font-size: 2.4rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.contact-container h1::before {
+  content: ' \1F9D1\200D\1F4BB'; /* icon */
+  font-size: 1.8rem;
+  color: #1d9064;
+}
+
+.contact-container p {
+  color: #2d3b3a;
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* FORM STYLING */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+form label {
+  color: #2b2f4c;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+form input,
+form textarea {
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  border: 2px solid #9ace55;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #1a1a1a;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: #81bc61;
+  box-shadow: 0 0 0 4px rgba(92, 108, 255, 0.2);
+}
+
+form textarea {
+  resize: none;
+  height: 120px;
+}
+
+/* BUTTON */
+form button {
+  background: linear-gradient(135deg, #1d9064, #3debb4);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 14px rgba(32, 120, 91, 0.4);
+}
+
+form button:hover {
+  background: linear-gradient(135deg, #032c09, #05311b);
+  transform: translateY(-2px);
+}
+
+/* LABEL PARAGRAPHS */
+.sendl1,
+.sendl2 {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #3a3d5c;
+  text-align: left;
+}

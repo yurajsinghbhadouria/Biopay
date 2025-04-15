@@ -1,0 +1,23 @@
+.terms-container {
+    background-color: #0a3d2e; /* same dark green */
+    color: #ffffff;
+    padding: 60px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .terms-container h1 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    font-weight: bold;
+  }
+  
+  .terms-container p {
+    font-size: 20px;
+    line-height: 1.8;
+    max-width: 800px;
+  }
